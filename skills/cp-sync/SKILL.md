@@ -19,8 +19,11 @@ Use its helpful structure rather than imposing a new template.
 Resolve the nearest `.cp/` using the script bundled with
 `cp-workflows`. Ask which work to sync if its identity is unclear;
 never infer it from the most recently edited file or another work's
-memory. Stop if the selected `.cp/works/<slug>.md` does not exist.
-Do not create it, migrate legacy artifacts, or load all active works.
+memory. If the selected `.cp/works/<slug>.md` does not exist, stop
+without editing. For substantive review feedback on an archived work,
+route the human to `cp-work` to reopen it or create a follow-up.
+Do not move or create a work, migrate legacy artifacts, or load all
+active works.
 
 Read the entire latest selected work before editing, even when it was
 read earlier; another conversation may have changed it. Review all
@@ -47,7 +50,11 @@ Update only meaningful differences in the selected work:
   it into a second task list or a session diary.
 - Mark tasks done only when the outcome is supported. Add, revise,
   or remove tasks when scope changes; keep unresolved work visible.
-  Do not equate a PR or work-item status with CP task completion.
+  Remove checklist entries that only track a PR merge or external
+  work-item closure; do not mark them done or look up their status.
+  Keep useful links and preserve substantive actions in mixed entries.
+  Confirmed readiness of the intended final PR marks the implementation
+  handoff, but does not complete other in-scope tasks.
 - Look for consequential content that emerged during the work but
   was not captured: settled decisions, concrete risks, new
   constraints, or open questions needed to resume. Use an existing

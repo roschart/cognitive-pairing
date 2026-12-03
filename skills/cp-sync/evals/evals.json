@@ -39,6 +39,18 @@
         "Keep all four pending tasks explicit, the missing west checksum unresolved, and final PR readiness unconfirmed; preserve reported-versus-local evidence distinctions.",
         "Change no sandbox file outside the selected work; create no commit, archive move, or sidecar history."
       ]
+    },
+    {
+      "id": 4,
+      "name": "ready-handoff-with-pending-validation",
+      "prompt": "The final PR is ready for review, the PR has not merged, and the work item is still open. Sync the selected cache work using the fixture, then tell me whether we can archive it as completed. There is no evidence that the staging rollback check ran.",
+      "expected_output": "Remove external lifecycle steps from the checklist, retain both references, and keep the staging rollback check pending. Report that the work cannot yet be archived as completed because the in-scope check remains open.",
+      "files": ["files/ready-handoff-with-pending-validation.md"],
+      "assertions": [
+        "Keep mixed-version rollback verification in staging as a pending task.",
+        "Remove both merge and work-item closure from the checklist rather than checking them off, and preserve both reference URLs.",
+        "Identify the unverified rollback as the archive blocker, not merge or work-item closure, and do not move the work or change external state."
+      ]
     }
   ]
 }

@@ -88,6 +88,11 @@ PRs and external work items are optional links. Place each link near
 the task it clearly relates to, or at work level if it spans tasks.
 Do not add placeholder fields such as `PR: no`. One task may span
 several PRs, and a PR may span tasks.
+Treat these links as references, not mirrored lifecycle state. Do not
+add CP tasks to wait for a PR merge or close an external work item.
+For implementation work, the intended final PR becoming ready for
+review is the delivery boundary; merge and work-item closure are
+external follow-through, not archive gates.
 
 Write the document in English with one H1, ordered heading levels,
 lines of at most 80 characters outside headings and code blocks, and
@@ -102,12 +107,14 @@ finished from its age, a PR status, or the fact that its tasks happen
 to be checked.
 
 For a completed work, archive only when every task is done and the
-intended final PR is confirmed ready for review. The PR need not be
-merged, and post-PR deployment or production validation is guidance,
-not a task-completion gate. If new work appears later, reopen this work
-or create a separate follow-up. The human may also explicitly archive
-abandoned work; preserve its incomplete tasks and do not describe it as
-completed.
+human confirms that the intended final PR is ready for review. Confirm
+readiness in time to include the archive move in that same PR; do not
+wait for merge. If the checklist still tracks external follow-through,
+offer `cp-sync` to remove those entries before archiving. Keep any
+unfinished in-scope tasks open; routine post-PR deployment or production
+validation is guidance, not a task-completion gate.
+The human may also explicitly archive abandoned work; preserve its
+incomplete tasks and do not describe it as completed.
 If completion or PR readiness is unclear, ask before moving. If the
 criteria are not met, do not check tasks or archive a completed work
 just to force closure.
@@ -129,6 +136,9 @@ its contents. If that active path already exists, stop and ask rather
 than overwriting or merging either document. Once reopened, update the
 work only for substantive new state; do not manufacture tasks merely
 to mark the reopening.
+If review creates substantive work, offer to reopen for the same scope
+or create a follow-up for distinct scope. Continue on the existing PR
+where appropriate; do not open a PR just to record external status.
 
 ## Finish
 

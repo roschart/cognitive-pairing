@@ -65,6 +65,14 @@ archive move when the human confirms the final PR is ready and approves
 that move in the commit scope. Keep this map concise and put safeguards
 in each skill's own contract.
 
+CP tracks its own intent, decisions, and tasks; PR and work-item links
+are references, not mirrored external states. For implementation work,
+the confirmed final PR becoming ready for review is the handoff boundary.
+Merge and external work-item closure are not CP tasks or archive gates.
+If review requires substantive follow-up on an archived work, use
+`cp-work` at the human's request to reopen it or create a separate work,
+according to scope.
+
 ## Reading and coherence
 
 Read only the relevant `.cp/` artifacts directly in the main context.
